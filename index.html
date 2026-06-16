@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designer Joias — Joias & Semijoias, Sob Medida e Consertos | Foz do Iguaçu</title>
+
+    <!-- WhatsApp / Social Preview -->
+    <meta property="og:title" content="Designer Joias — Brilho que eterniza momentos | Foz do Iguaçu">
+    <meta property="og:description" content="Joias e semijoias em Foz do Iguaçu. Peças sob medida, restauração, consertos e troca de pilha. Colares, anéis, alianças, brincos e joias personalizadas.">
+    <meta property="og:image" content="./img/hero-colares.jpg">
+    <meta property="og:type" content="website">
+    <meta name="description" content="Designer Joias — joalheria em Foz do Iguaçu com joias e semijoias, peças sob medida, restauração, consertos e troca de pilha. Colares, anéis, alianças, brincos e joias personalizadas na R. Alm. Barroso, Centro.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ══════════════════════════════════════
+           DESIGN TOKENS — Designer Joias
+           Ônix · Ouro · Diamante
+           ══════════════════════════════════════ */
+        :root {
+            --gold:        #B0842E;
+            --gold-light:  #C9A24B;
+            --gold-soft:   #9A7430;
+            --gold-pale:   #F3E7C4;
+            --gold-deep:   #7E5E22;
+            --gold-grad:   linear-gradient(135deg, #E2C271 0%, #C9A24B 45%, #9A7634 100%);
+            --gold-line:   linear-gradient(90deg, transparent, #C9A24B, transparent);
+
+            --black:       #FBF8F2;
+            --onyx:        #F5EFE4;
+            --onyx-2:      #F0E8D9;
+            --onyx-3:      #EFE6D4;
+            --card:        #FFFFFF;
+            --line:        rgba(176,132,46,0.22);
+            --line-soft:   rgba(176,132,46,0.12);
+
+            --text:        #2B2620;
+            --text-body:   #5F5849;
+            --text-muted:  #8C8473;
+
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body:    'Jost', system-ui, sans-serif;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+            --shadow-md:   0 14px 40px rgba(60,45,15,0.10);
+            --shadow-lg:   0 30px 70px rgba(60,45,15,0.14);
+            --shadow-gold: 0 12px 30px rgba(176,132,46,0.30);
+        }
+
+        /* ══════════ RESET & BASE ══════════ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        body {
+            font-family: var(--font-body);
+            font-size: 16px; font-weight: 300; line-height: 1.75;
+            color: var(--text-body);
+            background: var(--black);
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+        ::selection { background: rgba(201,162,75,0.3); color: #fff; }
+
+        /* ══════════ TYPOGRAPHY ══════════ */
+        .heading-xl {
+            font-family: var(--font-display);
+            font-size: clamp(2.9rem, 6.2vw, 5.4rem);
+            font-weight: 300; line-height: 1.05; letter-spacing: 0.005em;
+            color: var(--text);
+        }
+        .heading-lg {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.4vw, 3.4rem);
+            font-weight: 400; line-height: 1.12; color: var(--text);
+        }
+        .label {
+            font-family: var(--font-body);
+            font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 0.34em; text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* ══════════ LAYOUT ══════════ */
+        .container { max-width: 1220px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
+        .section { padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
+
+        /* ══════════ REVEAL ══════════ */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.22s; }
+        .reveal-d3 { transition-delay: 0.34s; }
+
+        /* diamond flourish */
+        .flourish { display: inline-flex; align-items: center; gap: 0.85rem; color: var(--gold); }
+        .flourish::before, .flourish::after { content: ''; width: 46px; height: 1px; background: var(--gold-line); }
+        .flourish svg { width: 22px; height: 22px; }
+
+        /* ══════════ NAVIGATION ══════════ */
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.15rem 0; transition: all 0.5s var(--ease-out-expo); }
+        .nav.scrolled {
+            background: rgba(7,7,10,0.82);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            padding: 0.45rem 0; border-bottom: 1px solid var(--line-soft);
+        }
+        .nav .container { display: flex; align-items: center; justify-content: space-between; }
+        .nav-brand { display: flex; align-items: center; }
+        .nav-brand img { height: 64px; width: auto; border-radius: 12px; transition: height 0.4s var(--ease-out-expo); filter: drop-shadow(0 4px 14px rgba(201,162,75,0.2)); }
+        .nav.scrolled .nav-brand img { height: 50px; }
+        .nav-links { display: flex; gap: 2.4rem; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-body); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.4s var(--ease-out-expo); }
+        .nav-links a:hover { color: var(--gold-soft); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { color: var(--gold-soft) !important; border: 1.5px solid rgba(201,162,75,0.45); padding: 0.55rem 1.4rem; border-radius: 50px; transition: all 0.35s !important; }
+        .nav-cta:hover { background: var(--gold-grad) !important; color: #2A1F0C !important; border-color: transparent !important; }
+        .nav-cta::after { display: none !important; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+        .nav-toggle span { display: block; width: 24px; height: 1.5px; background: var(--gold-soft); transition: all 0.3s; }
+
+        /* ══════════ HERO — full-bleed cinematográfico ══════════ */
+        .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--black); }
+        .hero-bg { position: absolute; inset: 0; z-index: 0; }
+        .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0; animation: heroZoom 7s var(--ease-out-expo) 0.15s forwards; }
+        .hero-bg::after {
+            content: ''; position: absolute; inset: 0;
+            background:
+                linear-gradient(90deg, rgba(7,7,10,0.96) 0%, rgba(7,7,10,0.86) 32%, rgba(7,7,10,0.45) 62%, rgba(7,7,10,0.62) 100%),
+                linear-gradient(180deg, rgba(7,7,10,0.72) 0%, rgba(7,7,10,0) 22%, rgba(7,7,10,0) 54%, rgba(7,7,10,0.92) 100%);
+        }
+        .hero-glow { position: absolute; top: 10%; left: -8%; z-index: 1; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,75,0.2) 0%, transparent 64%); pointer-events: none; }
+        .hero-inner { position: relative; z-index: 2; width: 100%; padding: 8rem 0 5.5rem; }
+        .hero-content { max-width: 660px; }
+        .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.8rem; margin-bottom: 1.6rem; opacity: 0; animation: fadeUp 0.8s var(--ease-out-expo) 0.3s forwards; }
+        .hero-eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
+        .hero-title { margin-bottom: 1.6rem; opacity: 0; animation: fadeUp 0.9s var(--ease-out-expo) 0.45s forwards; text-shadow: 0 2px 30px rgba(0,0,0,0.5); }
+        .hero-title em { font-style: italic; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: clamp(0.98rem, 1.4vw, 1.1rem); color: var(--text-body); line-height: 1.9; margin-bottom: 2.3rem; max-width: 520px; opacity: 0; animation: fadeUp 0.8s var(--ease-out-expo) 0.62s forwards; }
+        .hero-subtitle strong { color: var(--gold-soft); font-weight: 400; }
+        .hero-actions { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s var(--ease-out-expo) 0.8s forwards; }
+        .hero-meta { display: flex; align-items: center; gap: 1.9rem; margin-top: 3rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s var(--ease-out-expo) 0.95s forwards; }
+        .hero-meta-item { display: flex; flex-direction: column; }
+        .hero-meta-item b { font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; color: var(--gold-soft); line-height: 1.1; }
+        .hero-meta-item span { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.4rem; }
+        .hero-meta-div { width: 1px; height: 38px; background: rgba(201,162,75,0.26); }
+        .hero-scroll { position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; opacity: 0; animation: fadeUp 1s var(--ease-out-expo) 1.2s forwards; }
+        .hero-scroll span { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-muted); }
+        .hero-scroll i { width: 1px; height: 40px; background: rgba(201,162,75,0.25); position: relative; overflow: hidden; }
+        .hero-scroll i::after { content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 14px; background: var(--gold-soft); animation: scrollDot 2.2s var(--ease-out-expo) infinite; }
+        @keyframes scrollDot { 0% { transform: translateY(-14px); } 70%,100% { transform: translateY(40px); } }
+        @keyframes heroZoom { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ══════════ BUTTONS ══════════ */
+        .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.98rem 2.1rem; font-size: 0.77rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 50px; transition: all 0.4s var(--ease-out-expo); }
+        .btn-gold { background: var(--gold-grad); color: #2A1F0C; box-shadow: var(--shadow-gold); }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(201,162,75,0.46); }
+        .btn-outline { border: 1.5px solid rgba(201,162,75,0.42); color: var(--gold-soft); }
+        .btn-outline:hover { border-color: var(--gold); background: rgba(201,162,75,0.08); }
+        .btn-whatsapp { background: #25D366; color: #fff; padding: 1rem 2.3rem; box-shadow: 0 6px 24px rgba(37,211,102,0.3); }
+        .btn-whatsapp:hover { background: #20BD5A; transform: translateY(-2px); box-shadow: 0 10px 36px rgba(37,211,102,0.46); }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* ══════════ TRUST BAR ══════════ */
+        .trust-bar { background: linear-gradient(180deg, var(--onyx-2), var(--onyx)); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 1.7rem 0; }
+        .trust-bar .container { display: flex; align-items: center; justify-content: center; gap: clamp(1.4rem, 4vw, 3.2rem); flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 0.7rem; color: var(--text-body); font-size: 0.84rem; font-weight: 300; }
+        .trust-item strong { color: var(--gold-soft); font-weight: 500; }
+        .trust-item svg { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; }
+        .trust-div { width: 1px; height: 26px; background: var(--line); }
+
+        /* ══════════ SECTION HEADER ══════════ */
+        .section-header { text-align: center; max-width: 660px; margin: 0 auto clamp(3rem, 5vw, 4.5rem); }
+        .section-header .flourish { margin-bottom: 1.1rem; }
+        .section-header p { color: var(--text-body); margin-top: 1rem; font-size: 1rem; }
+
+        /* ══════════ COLEÇÕES ══════════ */
+        .colecoes { background: var(--black); }
+        .colecoes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .colecao-card { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 3/4; box-shadow: var(--shadow-md); cursor: pointer; background: var(--onyx); border: 1px solid var(--line-soft); }
+        .colecao-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out-expo); }
+        .colecao-card:hover img { transform: scale(1.06); }
+        .colecao-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,4,2,0.9) 0%, rgba(5,4,2,0.2) 48%, transparent 74%); }
+        .colecao-info { position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; padding: 1.8rem; }
+        .colecao-info .tag { font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-soft); font-weight: 500; }
+        .colecao-info h3 { font-family: var(--font-display); font-size: 1.85rem; font-weight: 500; color: #fff; margin: 0.3rem 0 0.5rem; }
+        .colecao-info p { font-size: 0.84rem; color: rgba(255,255,255,0.74); line-height: 1.55; max-height: 0; opacity: 0; overflow: hidden; transition: all 0.5s var(--ease-out-expo); }
+        .colecao-card:hover .colecao-info p { max-height: 120px; opacity: 1; margin-top: 0.2rem; }
+        .colecao-info .arrow { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); opacity: 0; transform: translateY(6px); transition: all 0.5s var(--ease-out-expo) 0.05s; }
+        .colecao-card:hover .colecao-info .arrow { opacity: 1; transform: translateY(0); }
+        .colecao-info .arrow svg { width: 15px; height: 15px; }
+
+        /* ══════════ SOBRE ══════════ */
+        .sobre { background: var(--onyx); position: relative; overflow: hidden; }
+        .sobre::before { content: ''; position: absolute; top: -160px; right: -180px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,75,0.1) 0%, transparent 68%); }
+        .sobre .container { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(3rem, 6vw, 5.5rem); align-items: center; position: relative; }
+        .sobre-visual { position: relative; }
+        .sobre-img { border-radius: 14px; overflow: hidden; aspect-ratio: 4/5; max-height: 580px; box-shadow: var(--shadow-lg); background: var(--black); }
+        .sobre-img img { width: 100%; height: 100%; object-fit: cover; }
+        .sobre-visual::before { content: ''; position: absolute; left: -16px; top: -16px; right: 16px; bottom: 16px; border: 1.5px solid rgba(201,162,75,0.4); border-radius: 16px; z-index: -1; }
+        .sobre-float { position: absolute; bottom: -1.6rem; right: -1.2rem; background: var(--black); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.5rem; box-shadow: var(--shadow-lg); text-align: center; min-width: 160px; }
+        .sobre-float b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--gold-soft); line-height: 1.15; display: block; }
+        .sobre-float span { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.4rem; display: block; }
+        .sobre-content .flourish { margin-bottom: 1rem; }
+        .sobre-content .heading-lg { margin-bottom: 1.4rem; }
+        .sobre-content p { color: var(--text-body); margin-bottom: 1rem; }
+        .sobre-content p strong { color: var(--gold-soft); font-weight: 500; }
+        .sobre-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.9rem; }
+        .sobre-tags .pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 50px; font-size: 0.76rem; font-weight: 400; color: var(--gold-soft); }
+        .sobre-tags .pill svg { width: 14px; height: 14px; color: var(--gold); }
+
+        /* ══════════ SERVIÇOS ══════════ */
+        .servicos { background: var(--black); }
+        .servicos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
+        .servico-card { background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px; padding: 2.2rem 1.8rem; transition: all 0.45s var(--ease-out-expo); }
+        .servico-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--line); }
+        .servico-icon { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 1.4rem; background: rgba(201,162,75,0.1); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+        .servico-icon svg { width: 26px; height: 26px; color: var(--gold-soft); }
+        .servico-card h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+        .servico-card p { font-size: 0.88rem; color: var(--text-body); line-height: 1.65; }
+
+        /* ══════════ GALERIA ══════════ */
+        .galeria { background: var(--onyx); }
+        .galeria-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 1rem; }
+        .galeria-item { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); background: var(--black); border: 1px solid var(--line-soft); }
+        .galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out-expo); }
+        .galeria-item:hover img { transform: scale(1.07); }
+        .galeria-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,4,2,0.5), transparent 60%); opacity: 0; transition: opacity 0.4s; }
+        .galeria-item:hover::after { opacity: 1; }
+        .g-tall { grid-row: span 2; }
+        .g-wide { grid-column: span 2; }
+        .galeria-cta { text-align: center; margin-top: 3rem; }
+
+        /* ══════════ VIP / SOB MEDIDA CTA ══════════ */
+        .vip { background: var(--black); padding: clamp(3rem, 6vw, 5rem) 0; }
+        .vip-inner { position: relative; overflow: hidden; border-radius: 26px; background: linear-gradient(135deg, var(--onyx-2) 0%, var(--onyx-3) 100%); border: 1px solid var(--line); padding: clamp(2.8rem, 5.5vw, 4.4rem); display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
+        .vip-inner::before { content: ''; position: absolute; top: -90px; right: -70px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,75,0.2) 0%, transparent 70%); }
+        .vip-text { position: relative; z-index: 1; }
+        .vip-text .label { margin-bottom: 0.9rem; }
+        .vip-text h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 400; color: var(--text); line-height: 1.16; margin-bottom: 1rem; }
+        .vip-text h2 em { font-style: italic; color: var(--gold-soft); }
+        .vip-text p { color: var(--text-body); font-size: 0.98rem; max-width: 480px; }
+        .vip-action { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-start; }
+        .vip-perks { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 0.4rem; }
+        .vip-perks li { display: flex; align-items: center; gap: 0.7rem; color: var(--text); font-size: 0.9rem; }
+        .vip-perks svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+
+        /* ══════════ DEPOIMENTOS ══════════ */
+        .depoimentos { background: var(--onyx); }
+        .depoimentos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .depo-card { background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px; padding: 2rem; transition: all 0.4s var(--ease-out-expo); }
+        .depo-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--line); }
+        .depo-stars { display: flex; gap: 2px; margin-bottom: 1rem; }
+        .depo-stars svg { width: 14px; height: 14px; color: var(--gold); fill: var(--gold); }
+        .depo-text { font-family: var(--font-display); font-size: 1.18rem; font-style: italic; font-weight: 400; color: var(--text); line-height: 1.6; margin-bottom: 1.5rem; }
+        .depo-author { display: flex; align-items: center; gap: 0.8rem; }
+        .depo-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-grad); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: #2A1F0C; flex-shrink: 0; }
+        .depo-name { font-weight: 500; font-size: 0.86rem; color: var(--text); }
+        .depo-role { font-size: 0.72rem; color: var(--text-muted); }
+
+        /* ══════════ CONTATO / FOOTER ══════════ */
+        .contato { background: linear-gradient(180deg, var(--onyx) 0%, var(--black) 100%); padding: clamp(4rem, 7vw, 6rem) 0 0; border-top: 1px solid var(--line); }
+        .contato .container { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(2.5rem, 5vw, 4rem); padding-bottom: 3.5rem; }
+        .contato-logo { display: inline-flex; margin-bottom: 1.3rem; }
+        .contato-logo img { height: 96px; width: auto; border-radius: 14px; }
+        .contato-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; max-width: 340px; }
+        .contato-social { display: flex; gap: 0.7rem; margin-top: 1.6rem; }
+        .contato-social a { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-body); transition: all 0.3s; }
+        .contato-social a:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,162,75,0.1); transform: translateY(-2px); }
+        .contato-social svg { width: 17px; height: 17px; }
+        .contato-col h4 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; color: var(--gold-soft); margin-bottom: 1.2rem; }
+        .contato-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+        .contato-col li { display: flex; align-items: flex-start; gap: 0.7rem; color: var(--text-body); font-size: 0.9rem; line-height: 1.5; }
+        .contato-col li svg { width: 17px; height: 17px; color: var(--gold); flex-shrink: 0; margin-top: 3px; }
+        .contato-col a:hover { color: var(--gold-soft); }
+        .contato-bottom { border-top: 1px solid var(--line-soft); padding: 1.6rem 0; }
+        .contato-bottom .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; padding-bottom: 0; }
+        .contato-bottom p { font-size: 0.74rem; color: var(--text-muted); }
+        .contato-bottom .credit { color: rgba(201,162,75,0.6); letter-spacing: 0.08em; }
+
+        /* ══════════ WHATSAPP FLOAT ══════════ */
+        .whatsapp-float { position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 999; display: flex; align-items: center; gap: 0.8rem; background: #25D366; border-radius: 50px; padding: 0.85rem 1.4rem 0.85rem 1rem; box-shadow: 0 4px 24px rgba(37,211,102,0.45); transition: all 0.3s var(--ease-out-expo); animation: floatPulse 2.8s ease-in-out infinite; }
+        .whatsapp-float:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 36px rgba(37,211,102,0.58); }
+        .whatsapp-float svg { width: 26px; height: 26px; color: #fff; flex-shrink: 0; }
+        .whatsapp-float-text { font-size: 0.8rem; font-weight: 500; color: #fff; letter-spacing: 0.03em; white-space: nowrap; }
+        @keyframes floatPulse { 0%,100% { box-shadow: 0 4px 24px rgba(37,211,102,0.45); } 50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); } }
+
+        /* ══════════ RESPONSIVE ══════════ */
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: flex; }
+            .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(7,7,10,0.97); backdrop-filter: blur(20px); padding: 2rem clamp(1.5rem, 4vw, 3rem); gap: 1.5rem; border-bottom: 1px solid var(--line); }
+            .hero { min-height: 100vh; min-height: 100svh; flex-direction: column; align-items: stretch; justify-content: flex-end; }
+            .hero-bg img { object-position: center 26%; }
+            .hero-bg::after {
+                background: linear-gradient(180deg, rgba(7,7,10,0.42) 0%, rgba(7,7,10,0.04) 22%, rgba(7,7,10,0.5) 48%, rgba(7,7,10,0.97) 84%);
+            }
+            .hero-glow { width: 420px; height: 420px; top: 2%; left: -22%; }
+            .hero-inner { padding: 5rem 0 2.8rem; }
+            .hero-content { max-width: 100%; }
+            .hero-meta { margin-top: 1.8rem; gap: 1.4rem; }
+            .hero-meta-item b { font-size: 1.3rem; }
+            .hero-scroll { display: none; }
+            .colecoes-grid { grid-template-columns: 1fr 1fr; }
+            .sobre .container { grid-template-columns: 1fr; }
+            .sobre-visual { max-width: 440px; margin: 0 auto 1.5rem; }
+            .servicos-grid { grid-template-columns: 1fr 1fr; }
+            .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+            .g-wide { grid-column: span 1; }
+            .vip-inner { grid-template-columns: 1fr; }
+            .depoimentos-grid { grid-template-columns: 1fr; }
+            .contato .container { grid-template-columns: 1fr 1fr; }
+            .contato-brand { grid-column: 1 / -1; }
+        }
+        @media (max-width: 600px) {
+            .trust-bar .container { flex-direction: column; gap: 1rem; }
+            .trust-div { display: none; }
+            .hero-inner { padding: 2rem 0 2.2rem; }
+            .hero-eyebrow { margin-bottom: 0.9rem; }
+            .hero-title { font-size: clamp(2rem, 7.6vw, 2.7rem); margin-bottom: 1rem; }
+            .hero-subtitle {
+                font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.3rem; max-width: 100%;
+                display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+            }
+            .hero-actions { gap: 0.7rem; }
+            .hero-actions .btn { padding: 0.9rem 1.5rem; }
+            .hero-meta { display: none; }
+            .colecoes-grid { grid-template-columns: 1fr; }
+            .colecao-info p { max-height: 120px; opacity: 1; }
+            .colecao-info .arrow { opacity: 1; transform: none; }
+            .servicos-grid { grid-template-columns: 1fr; }
+            .galeria-grid { grid-template-columns: 1fr; grid-auto-rows: 300px; }
+            .g-tall { grid-row: span 1; }
+            .contato .container { grid-template-columns: 1fr; }
+            .contato-bottom .container { flex-direction: column; text-align: center; }
+            .whatsapp-float { padding: 0.85rem; border-radius: 50%; }
+            .whatsapp-float-text { display: none; }
+        }
+
+        /* ══════════ HERO & NAV — permanecem escuros sobre a foto ══════════ */
+        .hero .label { color: #E2C271; }
+        .hero-title { color: #F6F0E2; }
+        .hero-subtitle { color: rgba(246,240,226,0.82); }
+        .hero-subtitle strong { color: #F0DCA0; }
+        .hero-meta-item b { color: #F0DCA0; }
+        .hero-meta-item span { color: rgba(246,240,226,0.58); }
+        .hero-scroll span { color: rgba(246,240,226,0.5); }
+        .hero .btn-outline { color: #F0DCA0; border-color: rgba(240,220,160,0.45); }
+        .hero .btn-outline:hover { border-color: #F0DCA0; background: rgba(240,220,160,0.08); }
+        .nav-links a { color: rgba(246,240,226,0.80); }
+        .nav-links a:hover { color: #F0DCA0; }
+        .nav-cta { color: #F0DCA0 !important; }
+        .nav.scrolled .nav-links a { color: rgba(246,240,226,0.80); }
+    </style>
+</head>
+<body>
+
+    <!-- ══════════ NAV ══════════ -->
+    <nav class="nav" id="nav">
+        <div class="container">
+            <a href="#" class="nav-brand" aria-label="Designer Joias">
+                <img src="./img/logo.jpg" alt="Designer Joias">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#colecoes">Coleções</a></li>
+                <li><a href="#sobre">A Joalheria</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20joias%20da%20Designer%20Joias." target="_blank" rel="noopener" class="nav-cta">Fale no WhatsApp</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="./img/hero-colares.jpg" alt="Colares e pingentes em ouro da Designer Joias sobre seda preta" loading="eager">
+        </div>
+        <div class="hero-glow"></div>
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <div class="hero-eyebrow"><span class="label">Foz do Iguaçu · PR</span></div>
+                <h1 class="heading-xl hero-title">
+                    Brilho que <em>eterniza</em> momentos
+                </h1>
+                <p class="hero-subtitle">
+                    <strong>Joias e semijoias</strong> selecionadas, peças <strong>sob medida</strong>, restauração, consertos e troca de pilha. Na Designer Joias, cada detalhe é pensado para acompanhar as suas histórias mais especiais.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20conhecer%20as%20joias%20da%20Designer%20Joias." target="_blank" rel="noopener" class="btn btn-gold">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Falar no WhatsApp
+                    </a>
+                    <a href="#colecoes" class="btn btn-outline">Ver Coleções</a>
+                </div>
+                <div class="hero-meta">
+                    <div class="hero-meta-item"><b>Joias &amp; Semijoias</b><span>Para todos os estilos</span></div>
+                    <div class="hero-meta-div"></div>
+                    <div class="hero-meta-item"><b>Sob medida</b><span>Peças exclusivas</span></div>
+                    <div class="hero-meta-div"></div>
+                    <div class="hero-meta-item"><b>Restauração</b><span>Consertos &amp; pilha</span></div>
+                </div>
+            </div>
+        </div>
+        <a href="#colecoes" class="hero-scroll" aria-label="Rolar para ver as coleções"><span>Coleções</span><i></i></a>
+    </section>
+
+    <!-- ══════════ TRUST BAR ══════════ -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/></svg>
+                <span><strong>Joias &amp; semijoias</strong></span>
+            </div>
+            <div class="trust-div"></div>
+            <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg>
+                <span><strong>Joias sob medida</strong></span>
+            </div>
+            <div class="trust-div"></div>
+            <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 00-5.4 5.4l-6 6a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l6-6a4 4 0 005.4-5.4l-2.5 2.5-2-2 2.5-2.5z"/></svg>
+                <span><strong>Restauração &amp; consertos</strong></span>
+            </div>
+            <div class="trust-div"></div>
+            <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 5V2"/></svg>
+                <span><strong>Troca de pilha</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ COLEÇÕES ══════════ -->
+    <section class="section colecoes" id="colecoes">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="flourish"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></span>
+                <h2 class="heading-lg">Nossas Coleções</h2>
+                <p>Joias e semijoias para presentear, celebrar ou usar todos os dias — dos clássicos atemporais às peças que contam a sua história.</p>
+            </div>
+            <div class="colecoes-grid">
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Tenho%20interesse%20nos%20colares%20e%20pingentes%20da%20Designer%20Joias." target="_blank" rel="noopener" class="colecao-card reveal">
+                    <img src="./img/hero-colares.jpg" alt="Colares e pingentes em ouro com pedra verde e coração">
+                    <div class="colecao-info">
+                        <span class="tag">Delicadeza</span>
+                        <h3>Colares &amp; Pingentes</h3>
+                        <p>Gargantilhas, correntes e pingentes com pedras e detalhes que dão brilho ao dia a dia e aos momentos especiais.</p>
+                        <span class="arrow">Pedir no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Tenho%20interesse%20nos%20an%C3%A9is%20e%20solit%C3%A1rios%20da%20Designer%20Joias." target="_blank" rel="noopener" class="colecao-card reveal reveal-d1">
+                    <img src="./img/aneis-caixa.jpg" alt="Anel solitário e alianças em ouro em estojo de veludo">
+                    <div class="colecao-info">
+                        <span class="tag">Clássicos</span>
+                        <h3>Anéis &amp; Solitários</h3>
+                        <p>Do solitário que marca um pedido aos anéis do dia a dia, com acabamento fino e brilho que dura.</p>
+                        <span class="arrow">Pedir no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Tenho%20interesse%20nas%20alian%C3%A7as%20da%20Designer%20Joias." target="_blank" rel="noopener" class="colecao-card reveal reveal-d2">
+                    <img src="./img/aliancas.jpg" alt="Par de alianças em ouro gravadas">
+                    <div class="colecao-info">
+                        <span class="tag">Para sempre</span>
+                        <h3>Alianças</h3>
+                        <p>Alianças de namoro e casamento com gravação personalizada — o símbolo do seu compromisso, feito para durar.</p>
+                        <span class="arrow">Pedir no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Tenho%20interesse%20nos%20brincos%20da%20Designer%20Joias." target="_blank" rel="noopener" class="colecao-card reveal">
+                    <img src="./img/brincos.jpg" alt="Brincos de coração e argolas em ouro em expositor">
+                    <div class="colecao-info">
+                        <span class="tag">Charme</span>
+                        <h3>Brincos &amp; Argolas</h3>
+                        <p>Brincos de coração, argolas e modelos que completam o visual com leveza e elegância.</p>
+                        <span class="arrow">Pedir no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Tenho%20interesse%20nas%20joias%20personalizadas%20da%20Designer%20Joias." target="_blank" rel="noopener" class="colecao-card reveal reveal-d1">
+                    <img src="./img/aneis-familia.jpg" alt="Anéis em ouro com símbolos de filhos e família">
+                    <div class="colecao-info">
+                        <span class="tag">Afeto</span>
+                        <h3>Joias da Família</h3>
+                        <p>Anéis e peças com símbolos de filhos, corações e detalhes que celebram quem você mais ama.</p>
+                        <span class="arrow">Pedir no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Tenho%20interesse%20nas%20joias%20personalizadas%20com%20nome%20da%20Designer%20Joias." target="_blank" rel="noopener" class="colecao-card reveal reveal-d2">
+                    <img src="./img/colares-mae.jpg" alt="Colares personalizados com letras formando a palavra mãe">
+                    <div class="colecao-info">
+                        <span class="tag">Sua história</span>
+                        <h3>Personalizadas</h3>
+                        <p>Nomes, letras, iniciais e datas que viram joia — a forma perfeita de presentear com significado.</p>
+                        <span class="arrow">Pedir no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ SOBRE ══════════ -->
+    <section class="section sobre" id="sobre">
+        <div class="container">
+            <div class="sobre-visual reveal">
+                <div class="sobre-img">
+                    <img src="./img/fachada.jpg" alt="Fachada da Designer Joias no Centro de Foz do Iguaçu">
+                </div>
+                <div class="sobre-float">
+                    <b>Loja física</b>
+                    <span>Centro · Foz do Iguaçu</span>
+                </div>
+            </div>
+            <div class="sobre-content reveal reveal-d1">
+                <span class="flourish"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></span>
+                <h2 class="heading-lg">A Designer Joias</h2>
+                <p>
+                    No Centro de Foz do Iguaçu, a Designer Joias reúne <strong>joias e semijoias</strong> escolhidas com cuidado para acompanhar cada fase da sua vida — de um presente especial à joia que vira tradição na família.
+                </p>
+                <p>
+                    Mais do que vender, a gente cuida: criamos <strong>peças sob medida</strong>, fazemos <strong>restauração e consertos</strong> e damos novo brilho às joias que têm valor para você. Precisa trocar a pilha do relógio? Também resolvemos por aqui.
+                </p>
+                <p>
+                    É atendimento próximo, atenção aos detalhes e o compromisso de transformar significado em brilho — <strong>eternizando os seus momentos</strong>.
+                </p>
+                <div class="sobre-tags">
+                    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Joias &amp; semijoias</span>
+                    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Peças sob medida</span>
+                    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Restauração &amp; consertos</span>
+                    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Troca de pilha</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ SERVIÇOS ══════════ -->
+    <section class="section servicos" id="servicos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="flourish"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></span>
+                <h2 class="heading-lg">O que fazemos por você</h2>
+                <p>Da joia nova ao reparo daquela peça de estimação — tudo em um só lugar, com cuidado de joalheiro.</p>
+            </div>
+            <div class="servicos-grid">
+                <div class="servico-card reveal">
+                    <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 3L8 9l4 12 4-12-4-6z"/></svg></div>
+                    <h3>Joias &amp; Semijoias</h3>
+                    <p>Colares, anéis, brincos, alianças e pingentes para todos os estilos e ocasiões.</p>
+                </div>
+                <div class="servico-card reveal reveal-d1">
+                    <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+                    <h3>Joias sob medida</h3>
+                    <p>Sua ideia vira joia: nomes, símbolos e modelos exclusivos criados especialmente para você.</p>
+                </div>
+                <div class="servico-card reveal reveal-d2">
+                    <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a4 4 0 00-5.4 5.4l-6 6a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l6-6a4 4 0 005.4-5.4l-2.5 2.5-2-2 2.5-2.5z"/></svg></div>
+                    <h3>Restauração &amp; consertos</h3>
+                    <p>Devolvemos o brilho e o encaixe perfeito às suas joias — inclusive as de valor sentimental.</p>
+                </div>
+                <div class="servico-card reveal reveal-d3">
+                    <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 5V2"/></svg></div>
+                    <h3>Troca de pilha</h3>
+                    <p>Seu relógio parado volta a funcionar rapidinho, com troca de pilha feita na hora.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ GALERIA ══════════ -->
+    <section class="section galeria" id="galeria">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="flourish"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></span>
+                <h2 class="heading-lg">Peças que encantam</h2>
+                <p>Um recorte das joias da Designer Joias. Cada uma, um detalhe pensado para brilhar.</p>
+            </div>
+            <div class="galeria-grid">
+                <div class="galeria-item g-tall reveal"><img src="./img/hero-colares.jpg" alt="Colares em ouro com pingente de coração e pedra verde" loading="lazy"></div>
+                <div class="galeria-item reveal reveal-d1"><img src="./img/aneis-caixa.jpg" alt="Anel solitário e alianças em ouro em estojo" loading="lazy"></div>
+                <div class="galeria-item reveal reveal-d2"><img src="./img/brincos.jpg" alt="Brincos de coração e argolas em ouro" loading="lazy"></div>
+                <div class="galeria-item g-wide reveal reveal-d1"><img src="./img/aliancas.jpg" alt="Par de alianças em ouro gravadas" loading="lazy"></div>
+                <div class="galeria-item reveal reveal-d2"><img src="./img/aneis-familia.jpg" alt="Anéis em ouro com símbolos de família" loading="lazy"></div>
+                <div class="galeria-item reveal"><img src="./img/colares-mae.jpg" alt="Colares personalizados com letras" loading="lazy"></div>
+            </div>
+            <div class="galeria-cta reveal">
+                <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Gostaria%20de%20ver%20mais%20pe%C3%A7as%20da%20Designer%20Joias." target="_blank" rel="noopener" class="btn btn-outline">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                    Ver mais no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ SOB MEDIDA CTA ══════════ -->
+    <section class="vip">
+        <div class="container">
+            <div class="vip-inner reveal">
+                <div class="vip-text">
+                    <span class="label">Atendimento sem compromisso</span>
+                    <h2>Sua joia <em>sob medida</em>, do jeitinho que você imaginou</h2>
+                    <p>Conte a sua ideia pelo WhatsApp — um nome, uma data, um símbolo especial. A gente desenha junto com você e transforma em uma joia única. Também restauramos, consertamos e trocamos a pilha do seu relógio.</p>
+                </div>
+                <div class="vip-action">
+                    <ul class="vip-perks">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Joias e semijoias para todos os estilos</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Peças sob medida e personalizadas</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Restauração, consertos e troca de pilha</li>
+                    </ul>
+                    <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Gostaria%20de%20criar%20uma%20joia%20sob%20medida%20com%20a%20Designer%20Joias." target="_blank" rel="noopener" class="btn btn-whatsapp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Falar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ DEPOIMENTOS ══════════ -->
+    <section class="section depoimentos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="flourish"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></span>
+                <h2 class="heading-lg">Quem confia, recomenda</h2>
+                <p>O carinho de quem encontrou na Designer Joias a peça certa para um momento especial.</p>
+            </div>
+            <div class="depoimentos-grid">
+                <div class="depo-card reveal">
+                    <div class="depo-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg>
+                    </div>
+                    <p class="depo-text">"Encomendei uma joia personalizada com o nome da minha filha e ficou perfeita. Atendimento atencioso do começo ao fim."</p>
+                    <div class="depo-author">
+                        <div class="depo-avatar">A</div>
+                        <div><div class="depo-name">Aline Souza</div><div class="depo-role">Joia personalizada</div></div>
+                    </div>
+                </div>
+                <div class="depo-card reveal reveal-d1">
+                    <div class="depo-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg>
+                    </div>
+                    <p class="depo-text">"Levei um anel antigo da minha mãe para restaurar e voltou novinho. Cuidado e capricho que dá gosto de ver."</p>
+                    <div class="depo-author">
+                        <div class="depo-avatar">M</div>
+                        <div><div class="depo-name">Marina Lopes</div><div class="depo-role">Restauração de joia</div></div>
+                    </div>
+                </div>
+                <div class="depo-card reveal reveal-d2">
+                    <div class="depo-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg>
+                    </div>
+                    <p class="depo-text">"Escolhemos nossas alianças aqui e amamos a gravação. Sem falar que ainda trocaram a pilha do meu relógio na hora!"</p>
+                    <div class="depo-author">
+                        <div class="depo-avatar">R</div>
+                        <div><div class="depo-name">Rodrigo &amp; Bia</div><div class="depo-role">Alianças</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ CONTATO / FOOTER ══════════ -->
+    <footer class="contato" id="contato">
+        <div class="container">
+            <div class="contato-brand">
+                <span class="contato-logo"><img src="./img/logo.jpg" alt="Designer Joias"></span>
+                <p>Joias e semijoias no Centro de Foz do Iguaçu. Peças sob medida, restauração, consertos e troca de pilha — brilho que eterniza os seus momentos.</p>
+                <div class="contato-social">
+                    <a href="https://www.instagram.com/designerjoias25/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Designer%20Joias." target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="contato-col">
+                <h4>Visite a loja</h4>
+                <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>R. Alm. Barroso, 1353 — Sala 2<br>Centro · Foz do Iguaçu — PR</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a Sex · 9h às 18h<br>Sáb · 9h às 13h</li>
+                </ul>
+            </div>
+            <div class="contato-col">
+                <h4>Fale conosco</h4>
+                <ul>
+                    <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Designer%20Joias." target="_blank" rel="noopener">(45) 99950-3092</a></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><a href="https://www.instagram.com/designerjoias25/" target="_blank" rel="noopener">@designerjoias25</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="contato-bottom">
+            <div class="container">
+                <p>© 2026 Designer Joias — Joias &amp; semijoias, sob medida e consertos. Todos os direitos reservados.</p>
+                <p class="credit">Brilho que eterniza momentos · Foz do Iguaçu — PR</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══════════ WHATSAPP FLOAT ══════════ -->
+    <a href="https://wa.me/5545999503092?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20a%20Designer%20Joias." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Fale no WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-float-text">Fale no WhatsApp</span>
+    </a>
+
+    <script>
+        // Nav scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+
+        // Mobile menu
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => links.classList.toggle('open'));
+        links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>
